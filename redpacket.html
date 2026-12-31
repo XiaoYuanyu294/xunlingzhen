@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#080706">
+  <meta name="description" content="寻灵镇红包 —— 创建贡献点红包或抽奖红包，把好运分享给镇上的伙伴。">
+  <title>发红包 · 寻灵镇</title>
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpolygon points='20,3 35,11 20,19 5,11' fill='%23f4d391'/%3E%3Cpolygon points='5,11 20,19 20,36 5,28' fill='%23b5803e'/%3E%3Cpolygon points='35,11 20,19 20,36 35,28' fill='%23d7a65c'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/redpacket.css">
+</head>
+<body>
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+  <div class="site-shell">
+    <div class="announce" role="note" id="site-announce">
+      <span class="spark" aria-hidden="true">✦</span>
+      <span class="announce-main"><strong id="announce-prefix">全新周目</strong> <span id="announce-text">正在筹备 —— 新模组，新地形与新的世界</span></span>
+      <a href="index.html#news">查看更新 →</a>
+      <span class="announce-extra" id="announce-extra">Java 1.20.1 – 1.21.4</span>
+    </div>
+
+    <header class="site-header" id="site-header">
+      <div class="header-inner wrap">
+        <a class="brand" href="index.html#top" aria-label="寻灵镇 · 回到首页">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none">
+              <polygon points="20,3 35,11 20,19 5,11" fill="#f4d391"/>
+              <polygon points="5,11 20,19 20,36 5,28" fill="#b5803e"/>
+              <polygon points="35,11 20,19 20,36 35,28" fill="#d7a65c"/>
+              <polygon points="20,19 35,11 35,16 20,24" fill="#f4d391" opacity=".35"/>
+            </svg>
+          </span>
+          <span>
+            <span class="brand-name" data-cfg="name">寻灵镇</span>
+            <span class="brand-en" data-cfg="nameEn">XLZ-寻灵镇</span>
+          </span>
+        </a>
+
+        <nav class="primary-nav" id="primary-nav" aria-label="主导航">
+          <ul>
+            <li><a class="nav-link" href="index.html#top">首页</a></li>
+            <li><a class="nav-link" href="index.html#world">世界</a></li>
+            <li><a class="nav-link" href="index.html#features">玩法</a></li>
+            <li><a class="nav-link" href="index.html#gallery">掠影</a></li>
+            <li><a class="nav-link" href="index.html#news">公告</a></li>
+            <li><a class="nav-link active" href="redpacket.html" aria-current="page">红包</a></li>
+            <li><a class="nav-link" href="index.html#join">加入</a></li>
+            <li><a class="nav-link" href="index.html#faq">FAQ</a></li>
+          </ul>
+        </nav>
+
+        <div class="header-actions">
+          <span class="status-pill" title="当前在线人数">
+            <span class="status-dot" id="status-dot"></span>
+            <span data-status-text>在线</span>
+            <b data-cfg="online">128</b><span>/</span><span data-cfg="max">500</span>
+          </span>
+          <button class="btn btn-gold btn-small btn-shine" type="button" data-copy="qq" aria-label="复制审核群号">加入 QQ 群</button>
+          <button class="menu-toggle" id="menu-toggle" type="button" aria-controls="primary-nav" aria-expanded="false" aria-label="打开菜单">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="rp-page">
+      <div class="wrap">
+        <div class="rp-page-head">
+          <div>
+            <div class="kicker">RED PACKET</div>
+            <h1>发红包</h1>
+            <p>把好运包进红包里，和镇上的伙伴一起分享。</p>
+          </div>
+        </div>
+
+        <div class="rp-toolbar" role="tablist" aria-label="红包">
+          <button class="rp-tab active" id="tab-send" type="button" role="tab" aria-selected="true" aria-controls="panel-send">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+            发送红包
+          </button>
+          <button class="rp-tab" id="tab-records" type="button" role="tab" aria-selected="false" aria-controls="panel-records">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7"/><path d="M12 8v12"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg>
+            红包记录
+            <span class="rp-count" id="rp-record-count">0</span>
+          </button>
+        </div>
+
+        <!-- ============ 发送红包 ============ -->
+        <section id="panel-send" class="rp-panel" role="tabpanel" aria-labelledby="tab-send">
+          <div class="rp-panel-head">
+            <h2>创建红包</h2>
+            <span class="rp-demo-pill">前端演示</span>
+          </div>
+
+          <form id="rp-form" novalidate autocomplete="off">
+            <div class="rp-types" role="radiogroup" aria-label="红包类型">
+              <button type="button" class="rp-type active" data-type="points" aria-pressed="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="5"/><circle cx="15" cy="15" r="5"/><path d="M9 6.5v5M7.8 8h2.4M7.8 10h2.4"/></svg>
+                <span>贡献点红包</span>
+              </button>
+              <button type="button" class="rp-type" data-type="lottery" aria-pressed="false">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="9" width="16" height="12" rx="2"/><path d="M4 13h16M12 9v12"/><path d="M8 9c-1.6-2.2 0-4.3 2.1-4.3 1.9 0 1.9 4.3 1.9 4.3s0-4.3 1.9-4.3C16 4.7 17.6 6.8 16 9"/></svg>
+                <span>抽奖红包</span>
+              </button>
+            </div>
+
+            <div class="rp-row">
+              <div class="rp-field">
+                <label for="rp-total" id="rp-total-label">总金额</label>
+                <input id="rp-total" name="total" type="number" inputmode="numeric" min="1" step="1" placeholder="100" value="100">
+              </div>
+              <div class="rp-field">
+                <label for="rp-count" id="rp-count-label">红包份数</label>
+                <input id="rp-count" name="count" type="number" inputmode="numeric" min="1" step="1" max="100" placeholder="5" value="5">
+              </div>
+            </div>
+
+            <div class="rp-modes" role="radiogroup" aria-label="红包方式">
+              <button type="button" class="rp-mode active" data-mode="random" aria-pressed="true">
+                <strong>拼手气红包</strong>
+                <span>每人随机金额</span>
+              </button>
+              <button type="button" class="rp-mode" data-mode="equal" aria-pressed="false">
+                <strong>普通红包</strong>
+                <span>每人等额</span>
+              </button>
+            </div>
+
+            <p class="rp-summary" id="rp-summary" aria-live="polite">拼手气红包：100 贡献点 随机分给 5 人</p>
+
+            <div class="rp-field">
+              <label for="rp-pass">口令（可选，留空=无需口令）</label>
+              <input id="rp-pass" name="pass" type="text" maxlength="30" placeholder="设置领取口令，其他人需输入才能领取">
+            </div>
+            <div class="rp-field">
+              <label for="rp-wish">祝福语（可选）</label>
+              <input id="rp-wish" name="wish" type="text" maxlength="40" placeholder="恭喜发财，大吉大利！">
+            </div>
+
+            <p class="rp-error" id="rp-error" role="alert"></p>
+
+            <button class="rp-submit" type="submit">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+              发送红包
+            </button>
+
+            <p class="rp-demo-note">本页为前端演示：红包记录只保存在当前浏览器（localStorage），不会真正扣除贡献点或自动发放奖励。正式运营需接入服务器后端。</p>
+          </form>
+        </section>
+
+        <!-- ============ 红包记录 ============ -->
+        <section id="panel-records" class="rp-panel" role="tabpanel" aria-labelledby="tab-records" hidden>
+          <div class="rp-panel-head">
+            <h2>红包记录</h2>
+            <button class="rp-link-btn danger" id="rp-clear" type="button">清空记录</button>
+          </div>
+
+          <div class="rp-records" id="rp-records"></div>
+          <div class="rp-empty" id="rp-empty" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7M12 8v12"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg>
+            <div>还没有红包记录。<br>去「发送红包」创建第一个红包吧。</div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <a class="brand" href="index.html#top" aria-label="寻灵镇 首页">
+              <span class="brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 40 40" fill="none">
+                  <polygon points="20,3 35,11 20,19 5,11" fill="#f4d391"/>
+                  <polygon points="5,11 20,19 20,36 5,28" fill="#b5803e"/>
+                  <polygon points="35,11 20,19 20,36 35,28" fill="#d7a65c"/>
+                </svg>
+              </span>
+              <span>
+                <span class="brand-name" data-cfg="name">寻灵镇</span>
+                <span class="brand-en" data-cfg="nameEn">XLZ-寻灵镇</span>
+              </span>
+            </a>
+            <p>一个认真做模组生存的 Minecraft 服务器。在星辉之下，筑一座不落幕的城。</p>
+          </div>
+
+          <div class="footer-cols">
+            <div class="footer-col">
+              <h5>探索</h5>
+              <a href="index.html#world">这个世界</a>
+              <a href="index.html#features">玩法内容</a>
+              <a href="index.html#gallery">世界掠影</a>
+            </div>
+            <div class="footer-col">
+              <h5>社区</h5>
+              <a href="redpacket.html">发红包</a>
+              <a href="index.html#news">最新公告</a>
+              <a href="index.html#join">加入服务器</a>
+              <a href="admin.html" rel="nofollow">管理入口</a>
+            </div>
+            <div class="footer-col">
+              <h5>联系</h5>
+              <span>QQ 群：<span data-cfg="qq">362695734</span></span>
+              <span>入服方式：QQ 群公告</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <div class="disclaimer">
+            本站不公开服务器地址，入服地址请加入 QQ 群后查看群公告。页面中的在线人数、公告与部分文案为演示内容，请在发布前替换为你的服务器信息。
+            <div class="en">NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</div>
+          </div>
+          <div>© <span id="year">2026</span> <span data-cfg="name">寻灵镇</span> · 保留所有权利</div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <dialog id="rp-dialog" aria-labelledby="rp-dialog-title">
+    <div class="dialog-head">
+      <h3 id="rp-dialog-title">红包已创建</h3>
+      <button class="dialog-close" type="button" data-close aria-label="关闭">×</button>
+    </div>
+    <div class="rp-dialog-body">
+      <div class="rp-sent-hero">
+        <div class="rp-sent-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+        </div>
+        <div class="rp-sent-title" id="rp-sent-title">红包已创建</div>
+        <div class="rp-sent-sub">这是一条前端演示记录，已保存到本机浏览器。</div>
+      </div>
+      <dl class="rp-detail-list" id="rp-detail-list"></dl>
+      <div class="rp-dialog-actions">
+        <button class="btn btn-ghost" type="button" data-close>继续发红包</button>
+        <button class="btn btn-gold" type="button" id="rp-view-records">查看红包记录</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script defer src="assets/js/config.js"></script>
+  <script defer src="assets/js/announcements.js"></script>
+  <script defer src="assets/js/main.js"></script>
+  <script defer src="assets/js/redpacket.js"></script>
+</body>
+</html>

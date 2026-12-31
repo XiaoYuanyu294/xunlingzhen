@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#080706">
+  <meta name="description" content="寻灵镇 XLZ-寻灵镇 —— 一个认真做模组生存的 Minecraft Java 服务器。探索、建造、交易，在星辉之下遇见新的冒险者。">
+  <title>寻灵镇 XLZ-寻灵镇 · Minecraft 服务器</title>
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpolygon points='20,3 35,11 20,19 5,11' fill='%23f4d391'/%3E%3Cpolygon points='5,11 20,19 20,36 5,28' fill='%23b5803e'/%3E%3Cpolygon points='35,11 20,19 20,36 35,28' fill='%23d7a65c'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+  <div class="site-shell">
+    <!-- 顶部公告 -->
+    <div class="announce" role="note" id="site-announce">
+      <span class="spark" aria-hidden="true">✦</span>
+      <span class="announce-main"><strong id="announce-prefix">全新周目</strong> <span id="announce-text">正在筹备 —— 新模组，新地形与新的世界</span></span>
+      <a href="#news">查看更新 →</a>
+      <span class="announce-extra" id="announce-extra">Java 1.20.1 – 1.21.4</span>
+    </div>
+
+    <!-- 顶栏 -->
+    <header class="site-header" id="site-header">
+      <div class="header-inner wrap">
+        <a class="brand" href="#top" aria-label="寻灵镇 · 回到首页">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none">
+              <polygon points="20,3 35,11 20,19 5,11" fill="#f4d391"/>
+              <polygon points="5,11 20,19 20,36 5,28" fill="#b5803e"/>
+              <polygon points="35,11 20,19 20,36 35,28" fill="#d7a65c"/>
+              <polygon points="20,19 35,11 35,16 20,24" fill="#f4d391" opacity=".35"/>
+            </svg>
+          </span>
+          <span>
+            <span class="brand-name" data-cfg="name">寻灵镇</span>
+            <span class="brand-en" data-cfg="nameEn">XLZ-寻灵镇</span>
+          </span>
+        </a>
+
+        <nav class="primary-nav" id="primary-nav" aria-label="主导航">
+          <ul>
+            <li><a class="nav-link" href="#top">首页</a></li>
+            <li><a class="nav-link" href="#world">世界</a></li>
+            <li><a class="nav-link" href="#features">玩法</a></li>
+            <li><a class="nav-link" href="#gallery">掠影</a></li>
+            <li><a class="nav-link" href="#news">公告</a></li>
+            <li><a class="nav-link" href="redpacket.html">红包</a></li>
+            <li><a class="nav-link" href="#join">加入</a></li>
+            <li><a class="nav-link" href="#faq">FAQ</a></li>
+          </ul>
+        </nav>
+
+        <div class="header-actions">
+          <span class="status-pill" title="当前在线人数">
+            <span class="status-dot" id="status-dot"></span>
+            <span data-status-text>在线</span>
+            <b data-cfg="online">128</b><span>/</span><span data-cfg="max">500</span>
+          </span>
+          <button class="btn btn-gold btn-small btn-shine" type="button" data-copy="qq" aria-label="复制 QQ 群号">加入 QQ 群</button>
+          <button class="menu-toggle" id="menu-toggle" type="button" aria-controls="primary-nav" aria-expanded="false" aria-label="打开菜单">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- ============ HERO ============ -->
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="wrap">
+          <div class="hero-inner">
+            <div class="hero-copy">
+              <div class="kicker">XLZ-寻灵镇 · MINECRAFT SERVER</div>
+              <h1 id="hero-title">
+                <span class="line">在星辉之下，</span>
+                <span class="line gold">筑一座不落幕的城</span>
+              </h1>
+              <p class="hero-lead">
+                寻灵镇是一个以<strong>模组生存</strong>为核心的 Minecraft Java 服务器。
+                这里没有枯燥的独自发育，只有探索、建造、交易，以及一群愿意陪你熬夜看日出的同行者。
+                <strong>服务器地址不在此页公开，请先加入 QQ 群查看群公告。</strong>
+              </p>
+
+              <div class="hero-actions">
+                <button class="btn btn-gold btn-shine" type="button" data-copy="qq">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+                  复制审核群号
+                </button>
+                <a class="btn btn-ghost" href="#features">
+                  探索玩法
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15m0 0-5-5m5 5 5-5"/></svg>
+                </a>
+                <a class="btn btn-ghost" href="#news">查看公告</a>
+              </div>
+
+              <div class="hero-chips">
+                <span class="chip"><i></i><span data-cfg="version">Java 1.20 – 1.21.4</span></span>
+                <span class="chip"><i></i><span data-cfg="mode">正版验证模式</span></span>
+                <span class="chip"><i></i>长期存档 · 定期备份</span>
+                <span class="chip"><i></i>没有强制付费内容</span>
+              </div>
+
+              <div class="hero-note">
+                <span>开服第 <b data-cfg="uptimeDays">412</b> 天</span>
+                <span class="sep">/</span>
+                <span>此刻 <b data-cfg="online">128</b> 位冒险者在线</span>
+                <span class="sep">/</span>
+                <span id="status-source">演示数据</span>
+              </div>
+            </div>
+
+            <div class="hero-visual" aria-label="星辉原野浮空岛景象">
+              <div class="scene" data-scene='{"palette":"emerald","seed":11,"title":"寻灵镇 · 星辉原野浮空岛"}'></div>
+              <i class="corner tl"></i><i class="corner tr"></i>
+              <i class="corner bl"></i><i class="corner br"></i>
+              <div class="hero-chip">✦ 7×24 稳定运行</div>
+              <div class="hero-plate">
+                <div class="plate-title"><i></i>星辉信标 · 运行中</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="scroll-hint">向下探索</div>
+        </div>
+      </section>
+
+      <!-- ============ 数据带 ============ -->
+      <section class="stats" aria-label="服务器数据">
+        <div class="wrap">
+          <div class="stats-inner reveal">
+            <div class="stat">
+              <span class="stat-num"><span data-cfg="online">128</span><small>/ <span data-cfg="max">500</span></small></span>
+              <span class="stat-label">当前在线</span>
+            </div>
+            <div class="stat">
+              <span class="stat-num" data-cfg="registered">3842</span>
+              <span class="stat-label">注册冒险者</span>
+            </div>
+            <div class="stat">
+              <span class="stat-num" data-cfg="blocks">12.6M</span>
+              <span class="stat-label">已落下方块</span>
+            </div>
+            <div class="stat">
+              <span class="stat-num"><span data-cfg="uptimeDays">412</span><small>天</small></span>
+              <span class="stat-label">稳定运行</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 世界 ============ -->
+      <section id="world">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <div class="kicker">THE WORLD</div>
+            <h2>这是一个世界，<em>不是一组数据</em></h2>
+            <p class="section-sub">从第一块木头到第一座地标，从独自探索到并肩作战。寻灵镇的世界由每个选择、每次冒险和每一句「晚上一起玩吗」慢慢拼成。</p>
+          </div>
+
+          <div class="world-grid">
+            <article class="world-card reveal">
+              <div class="world-index">01 / SURVIVAL</div>
+              <h3>星辉原野 · 主世界</h3>
+              <p>保留原版生存的纯粹乐趣：从零开始建家，探索不同的生物群系，种一片田，开一条路，再抬头看看今晚的星空。</p>
+              <div class="world-tags"><span class="tag">原版生存</span><span class="tag">探索</span><span class="tag">建造</span></div>
+            </article>
+            <article class="world-card reveal d1">
+              <div class="world-index">02 / ADVENTURE</div>
+              <h3>星辉回廊 · 副本</h3>
+              <p>轻量 RPG 冒险内容：和队友一起进入副本、挑战世界 Boss、收集装备。没有复杂的养成线，只有一起打本的快乐。</p>
+              <div class="world-tags"><span class="tag">组队副本</span><span class="tag">世界 Boss</span><span class="tag">装备掉落</span></div>
+            </article>
+            <article class="world-card reveal d2">
+              <div class="world-index">03 / COMMUNITY</div>
+              <h3>不夜集市 · 社区</h3>
+              <p>玩家商店、节日活动、建筑大赛、周末合影……在寻灵镇，服务器不只是一个地址，而是一群人共同的第二个家。</p>
+              <div class="world-tags"><span class="tag">玩家经济</span><span class="tag">节日活动</span><span class="tag">建筑大赛</span></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 玩法 ============ -->
+      <section id="features">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <div class="kicker">WHAT YOU CAN DO</div>
+            <h2>在这里，<em>你能做什么</em></h2>
+            <p class="section-sub">不复杂、不逼氪、不内卷。你可以只做一个安静的农夫，也可以成为传奇的冒险者。</p>
+          </div>
+
+          <div class="feature-grid">
+            <article class="feature-card reveal" data-no="01">
+              <div class="feature-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4Z"/><path d="m4 7 8 4 8-4M12 11v10"/></svg>
+              </div>
+              <h3>原版生存</h3>
+              <p>保留原版核心机制，不魔改、不下毒。你可以从头砍树、挖矿、建农场，享受最熟悉也最耐玩的生存节奏。</p>
+              <div class="tags"><span>原版机制</span><span>长期存档</span></div>
+            </article>
+
+            <article class="feature-card reveal d1" data-no="02">
+              <div class="feature-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 4.5 5 5-9 9-5-5 9-9Z"/><path d="m5 19 4-4"/><path d="m4 20 1-1"/><path d="m15 3 6 6"/></svg>
+              </div>
+              <h3>星辉副本</h3>
+              <p>约上三两好友进入星辉回廊。每个副本都有独特机制和掉落，不拼时长、不拼肝度，重在配合与乐趣。</p>
+              <div class="tags"><span>组队</span><span>世界 Boss</span><span>装备掉落</span></div>
+            </article>
+
+            <article class="feature-card reveal d2" data-no="03">
+              <div class="feature-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v9M9.5 10h4a2 2 0 0 1 0 4h-3a2 2 0 0 0 0 4h4"/></svg>
+              </div>
+              <h3>玩家经济</h3>
+              <p>星币、玩家商店、拍卖行。你可以靠种地、钓鱼、跑商或者手艺赚到第一桶金，再开一家属于自己的小店。</p>
+              <div class="tags"><span>星币</span><span>玩家商店</span><span>拍卖行</span></div>
+            </article>
+
+            <article class="feature-card reveal" data-no="04">
+              <div class="feature-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1"/><rect x="13.5" y="3.5" width="7" height="7" rx="1"/><rect x="3.5" y="13.5" width="7" height="7" rx="1"/><path d="M17 13.5v7M13.5 17h7"/></svg>
+              </div>
+              <h3>建筑与创想</h3>
+              <p>从第一间木屋到震撼地标，服务器认真对待每一件作品。定期举办建筑大赛，优秀建筑会被收录进世界地标。</p>
+              <div class="tags"><span>建筑大赛</span><span>地标收录</span><span>自由创造</span></div>
+            </article>
+
+            <article class="feature-card reveal d1" data-no="05">
+              <div class="feature-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2.5 4.5 13.5H11l-1 8 8.5-11H12l1-8Z"/></svg>
+              </div>
+              <h3>红石与生电</h3>
+              <p>不禁止红石机械与自动化。这里欢迎生电玩家大展身手，也欢迎新手来偷师——从全自动农场到刷怪塔。</p>
+              <div class="tags"><span>红石</span><span>自动化</span><span>生电友好</span></div>
+            </article>
+
+            <article class="feature-card reveal d2" data-no="06">
+              <div class="feature-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 2.5-5 6-5s6 2 6 5"/><path d="M16 5a3 3 0 0 1 0 6"/><path d="M17 15c2.5.5 4 2.5 4 5"/></svg>
+              </div>
+              <h3>社区活动</h3>
+              <p>每晚的星辉夜市、周末的建筑接龙、节日限定活动……不用总是打打杀杀，也可以只是来和大家一起看看日落。</p>
+              <div class="tags"><span>星辉夜市</span><span>周末活动</span><span>节日限定</span></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 世界掠影 ============ -->
+      <section id="gallery">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <div class="kicker">GLIMPSES OF THE WORLD</div>
+            <h2 id="gallery-title">世界掠影</h2>
+            <p class="section-sub" id="gallery-subtitle">四张来自方块宇宙的明信片。点击任意一张，看得更近一点。</p>
+          </div>
+
+          <div class="gallery-grid" id="gallery-grid">
+            <div class="gallery-card reveal" data-title="星辉原野 · 晨光" role="button" tabindex="0" aria-label="查看星辉原野 · 晨光">
+              <div class="scene" data-scene='{"palette":"emerald","seed":11,"title":"星辉原野 · 晨光"}'></div>
+              <div class="gallery-tag">主世界</div>
+              <div class="gallery-caption"><h3>星辉原野 · 晨光</h3><span>点击查看 →</span></div>
+            </div>
+            <div class="gallery-card reveal d1" data-title="暮色林地 · 深秋" role="button" tabindex="0" aria-label="查看暮色林地 · 深秋">
+              <div class="scene" data-scene='{"palette":"autumn","seed":23,"title":"暮色林地 · 深秋"}'></div>
+              <div class="gallery-tag">群系</div>
+              <div class="gallery-caption"><h3>暮色林地 · 深秋</h3><span>点击查看 →</span></div>
+            </div>
+            <div class="gallery-card reveal" data-title="霜白山脉 · 初雪" role="button" tabindex="0" aria-label="查看霜白山脉 · 初雪">
+              <div class="scene" data-scene='{"palette":"snow","seed":37,"title":"霜白山脉 · 初雪"}'></div>
+              <div class="gallery-tag">冬季</div>
+              <div class="gallery-caption"><h3>霜白山脉 · 初雪</h3><span>点击查看 →</span></div>
+            </div>
+            <div class="gallery-card reveal d1" data-title="樱落之岛 · 黄昏" role="button" tabindex="0" aria-label="查看樱落之岛 · 黄昏">
+              <div class="scene" data-scene='{"palette":"cherry","seed":51,"title":"樱落之岛 · 黄昏"}'></div>
+              <div class="gallery-tag">春日</div>
+              <div class="gallery-caption"><h3>樱落之岛 · 黄昏</h3><span>点击查看 →</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 公告 ============ -->
+      <section id="news">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <div class="kicker">NEWS &amp; UPDATES</div>
+            <h2>公告 · <em>最新动态</em></h2>
+            <p class="section-sub">赛季更新、活动预告、维护通知，都会第一时间写在这里。</p>
+          </div>
+
+          <div class="news-grid" id="news-grid">
+            <article class="news-card reveal">
+              <div class="news-meta"><span class="news-tag">版本更新</span><span class="news-date">2026.12.20</span></div>
+              <h3 class="news-title">星辉边境 S1 开启：新的地形、新的副本与新的夜市</h3>
+              <p class="news-excerpt">星辉边境赛季正式上线。新地形、新副本「星陨回廊」和全新的星辉夜市同步开放，欢迎回到寻灵镇。</p>
+              <button class="news-read" type="button" data-news-read>阅读全文 →</button>
+              <div class="news-full">
+                <p>星辉边境 S1 于 12 月 20 日正式开启。这一赛季，我们为寻灵镇准备了三条新的探索路线，以及一个需要 4 人配合的全新副本「星陨回廊」。</p>
+                <h4>本次更新内容</h4>
+                <ul>
+                  <li>新增「星辉边境」地形区域，可从主城北门步行前往；</li>
+                  <li>新增 4 人副本「星陨回廊」，开放时间为每日 19:00–23:00；</li>
+                  <li>星辉夜市搬迁至主城广场，每晚 20:00 开放，支持玩家摆摊；</li>
+                  <li>世界边界向外扩展 2,000 格，欢迎去更远的地方建家。</li>
+                </ul>
+                <p>更新后服务器已自动完成一次完整备份。遇到任何问题，欢迎在 QQ 群里找管理员反馈。祝各位冒险愉快。</p>
+              </div>
+            </article>
+
+            <article class="news-card reveal d1">
+              <div class="news-meta"><span class="news-tag">社区活动</span><span class="news-date">2026.12.10</span></div>
+              <h3 class="news-title">冬季建筑大赛：用方块写一封给冬天的信</h3>
+              <p class="news-excerpt">把你的冬季限定建筑放在主城附近，截止 12 月 28 日，优秀作品将获得纪念称号与专属展示位。</p>
+              <button class="news-read" type="button" data-news-read>阅读全文 →</button>
+              <div class="news-full">
+                <p>冬天来了，寻灵镇冬季建筑大赛也开始了。这一次的主题是「写给冬天的信」，你可以建造小屋、雪景、冬日车站，或者任何属于你的冬日故事。</p>
+                <h4>参与方式</h4>
+                <ul>
+                  <li>在公告牌处领取一块 64×64 的专属建筑地基；</li>
+                  <li>使用个人或团队名义参赛，团队最多 3 人；</li>
+                  <li>12 月 28 日 23:59 前完成，并在地基旁放置展示牌。</li>
+                </ul>
+                <p>优秀作品会获得纪念称号、纪念物品以及主城长期展示位。名次不是重点，和一群人在冬天里认真做一件好看的事，才是。</p>
+              </div>
+            </article>
+
+            <article class="news-card reveal d2">
+              <div class="news-meta"><span class="news-tag">维护公告</span><span class="news-date">2026.12.01</span></div>
+              <h3 class="news-title">12 月例行维护与数据备份说明</h3>
+              <p class="news-excerpt">服务器将于 12 月 2 日凌晨 3:00 进行一次例行维护，预计时长 30 分钟，维护期间无法登录。</p>
+              <button class="news-read" type="button" data-news-read>阅读全文 →</button>
+              <div class="news-full">
+                <p>为了让大家在接下来的赛季里有更稳定的游戏体验，我们将于 12 月 2 日凌晨 3:00–3:30 进行例行维护。</p>
+                <h4>维护内容</h4>
+                <ul>
+                  <li>完整备份主世界、资源世界与玩家数据；</li>
+                  <li>清理过期缓存与临时实体；</li>
+                  <li>更新部分插件版本，修复已知的小问题。</li>
+                </ul>
+                <p>维护开始前 10 分钟会发出倒计时提醒，请提前把重要物品收好。维护完成后会自动重新开服，无需重新添加服务器地址。</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 加入 ============ -->
+      <section id="join">
+        <div class="wrap">
+          <div class="join-panel reveal">
+            <div class="join-copy">
+              <div class="kicker">JOIN THE ADVENTURE</div>
+              <h2>准备好<em>出发</em>了吗？</h2>
+              <p>服务器地址不在本页公开。先加入审核群，群公告里会提供最新地址与进服说明；打开 Minecraft Java 版即可开始冒险。</p>
+
+              <div class="ip-box">
+                <div>
+                  <span class="ip-label">QQ GROUP</span>
+                  <span class="ip-value" data-cfg="qq">362695734</span>
+                </div>
+                <button class="btn btn-gold btn-small btn-shine" type="button" data-copy="qq">复制群号</button>
+              </div>
+
+              <div class="join-actions">
+                <span class="join-hint">支持 <span data-cfg="version">Java 1.20 – 1.21.4</span> · 入服地址与规则见群公告</span>
+              </div>
+            </div>
+
+            <div class="steps">
+              <div class="step">
+                <div class="step-no">1</div>
+                <div>
+                  <h4>复制审核群号</h4>
+                  <p>点击页面上的「复制群号」按钮，然后打开 QQ 搜索并加入群聊。</p>
+                </div>
+              </div>
+              <div class="step">
+                <div class="step-no">2</div>
+                <div>
+                  <h4>在群公告获取服务器地址</h4>
+                  <p>进群后查看群公告，里面有最新服务器地址、版本与进服说明。</p>
+                </div>
+              </div>
+              <div class="step">
+                <div class="step-no">3</div>
+                <div>
+                  <h4>开始冒险</h4>
+                  <p>打开 Minecraft Java 版 →「多人游戏」→「添加服务器」，填入群公告里的地址即可。取个喜欢的名字，去砍第一棵树吧。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ FAQ ============ -->
+      <section id="faq">
+        <div class="wrap">
+          <div class="section-head center reveal">
+            <div class="kicker">FAQ</div>
+            <h2>常见<em>问题</em></h2>
+            <p class="section-sub">第一次来？这些是你可能想知道的。</p>
+          </div>
+
+          <div class="faq-list reveal">
+            <details class="faq-item">
+              <summary>怎么加入服务器？<span class="faq-plus" aria-hidden="true">+</span></summary>
+              <div class="faq-answer">先复制页面上的 QQ 群号并加入群聊，在群公告中获取服务器地址。打开 Minecraft Java 版，进入「多人游戏」→「添加服务器」，把地址粘贴到「服务器地址」后点击完成并加入即可。如果连不上，先确认版本是 <span data-cfg="version">Java 1.20 – 1.21.4</span>。</div>
+            </details>
+            <details class="faq-item">
+              <summary>需要正版账号吗？<span class="faq-plus" aria-hidden="true">+</span></summary>
+              <div class="faq-answer">当前服务器模式为：<span data-cfg="mode">正版 / 离线双模式</span>。具体登录方式以加群后的群公告为准；离线模式昵称请避免与他人重复，方便管理员和玩家辨认。</div>
+            </details>
+            <details class="faq-item">
+              <summary>手机 / 基岩版可以进吗？<span class="faq-plus" aria-hidden="true">+</span></summary>
+              <div class="faq-answer">本服是 Java 版服务器。基岩版和手机版需要额外的互通插件才能进入，目前暂未开启；后续如果开放会在公告里通知。</div>
+            </details>
+            <details class="faq-item">
+              <summary>服务器会清档吗？数据怎么保存？<span class="faq-plus" aria-hidden="true">+</span></summary>
+              <div class="faq-answer">我们重视长期存档，不会随意清档。服务器会定期自动备份，重大更新前也会提前公告并手动备份。请文明游戏，发现异常及时在群里联系管理员。</div>
+            </details>
+            <details class="faq-item">
+              <summary>有领地保护吗？东西被偷了怎么办？<span class="faq-plus" aria-hidden="true">+</span></summary>
+              <div class="faq-answer">服务器提供基础的领地保护与回滚机制。建议建家后第一时间圈地，并把贵重物品收好；如果遇到偷窃或破坏，请保留证据并在 QQ 群联系管理员处理。</div>
+            </details>
+            <details class="faq-item">
+              <summary>遇到问题 / 想反馈建议找谁？<span class="faq-plus" aria-hidden="true">+</span></summary>
+              <div class="faq-answer">欢迎加入审核群：<span data-cfg="qq">362695734</span>，在群里联系管理员。你可以直接描述问题，附上截图或截图里的报错信息，会更快得到帮助。</div>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ============ 页脚 ============ -->
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <a class="brand" href="#top" aria-label="寻灵镇 首页">
+              <span class="brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 40 40" fill="none">
+                  <polygon points="20,3 35,11 20,19 5,11" fill="#f4d391"/>
+                  <polygon points="5,11 20,19 20,36 5,28" fill="#b5803e"/>
+                  <polygon points="35,11 20,19 20,36 35,28" fill="#d7a65c"/>
+                </svg>
+              </span>
+              <span>
+                <span class="brand-name" data-cfg="name">寻灵镇</span>
+                <span class="brand-en" data-cfg="nameEn">XLZ-寻灵镇</span>
+              </span>
+            </a>
+            <p>一个认真做模组生存的 Minecraft 服务器。在星辉之下，筑一座不落幕的城。</p>
+          </div>
+
+          <div class="footer-cols">
+            <div class="footer-col">
+              <h5>探索</h5>
+              <a href="#world">这个世界</a>
+              <a href="#features">玩法内容</a>
+              <a href="#gallery">世界掠影</a>
+            </div>
+            <div class="footer-col">
+              <h5>社区</h5>
+              <a href="#news">最新公告</a>
+              <a href="redpacket.html">发红包</a>
+              <a href="#join">加入服务器</a>
+              <a href="#faq">常见问题</a>
+              <a href="admin.html" rel="nofollow">管理入口</a>
+            </div>
+            <div class="footer-col">
+              <h5>联系</h5>
+              <span>QQ 群：<span data-cfg="qq">362695734</span></span>
+              <span>Java 版：<span data-cfg="version">Java 1.20 – 1.21.4</span></span>
+              <span>入服方式：QQ 群公告</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <div class="disclaimer">
+            本站不公开服务器地址，入服地址请加入 QQ 群后查看群公告。页面中的在线人数、公告与部分文案为演示内容，请在发布前替换为你的服务器信息。
+            <div class="en">NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</div>
+          </div>
+          <div>© <span id="year">2026</span> <span data-cfg="name">寻灵镇</span> · 保留所有权利</div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- 返回顶部 -->
+  <button id="to-top" type="button" aria-label="返回顶部">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V5m0 0-6 6m6-6 6 6"/></svg>
+  </button>
+
+  <!-- Toast -->
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <!-- 灯箱 -->
+  <dialog id="lightbox" aria-labelledby="lightbox-title">
+    <div class="dialog-head">
+      <h3 id="lightbox-title">世界掠影</h3>
+      <button class="dialog-close" type="button" data-close aria-label="关闭">×</button>
+    </div>
+    <div class="lightbox-scene">
+      <div class="scene" id="lightbox-scene"></div>
+    </div>
+  </dialog>
+
+  <!-- 公告详情 -->
+  <dialog id="news-dialog" aria-labelledby="news-dialog-title">
+    <div class="dialog-head">
+      <h3 id="news-dialog-title">公告</h3>
+      <button class="dialog-close" type="button" data-close aria-label="关闭">×</button>
+    </div>
+    <div id="news-dialog-meta"></div>
+    <div id="news-dialog-body"></div>
+  </dialog>
+
+  <script defer src="assets/js/config.js"></script>
+  <script defer src="assets/js/announcements.js"></script>
+  <script defer src="assets/js/gallery.js"></script>
+  <script defer src="assets/js/voxel.js"></script>
+  <script defer src="assets/js/main.js"></script>
+</body>
+</html>
