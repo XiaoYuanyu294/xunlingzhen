@@ -1,0 +1,8 @@
+.git
+.gitignore
+.assetsignore
+wrangler.jsonc
+README.md
+CONTENT-GUIDE.md
+DEPLOY.md
+preview*.png
